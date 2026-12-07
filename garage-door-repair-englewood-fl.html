@@ -226,7 +226,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
 }
 .brand{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
 .brand__logo{width:196px;height:auto}
-.brand__rating{display:flex;align-items:center;gap:6px;font-size:.72rem;color:#cfd4da}
 .stars{color:#FFB400;letter-spacing:1px;font-size:.82rem}
 .site-nav ul{display:flex;gap:26px}
 .site-nav a{color:#E7EAEE;font-size:.92rem;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
@@ -279,119 +278,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
 .trust__list li:hover{transform:translateY(-4px)}
 .trust__list li:hover::after{left:6%;right:6%}
 .trust__list img{max-height:100%;width:auto;max-width:200px;object-fit:contain}
-
-/* ========== Reviews ========== */
-.reviews{background:var(--ink);padding:44px 0 48px}
-/* three fixed segments; each one clips its own track and slides the card
-   inside it sideways, so the columns themselves never move */
-.reviews__row{
-  display:grid;align-items:stretch;
-  grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;
-}
-.reviews__seg{overflow:hidden}
-.reviews__segtrack{
-  display:flex;height:100%;will-change:transform;
-  transition:transform .6s cubic-bezier(.4,0,.2,1);
-}
-.reviews__segtrack.no-anim{transition:none}
-.reviews__slide{flex:0 0 100%;display:flex}
-.reviews__slide .review-card{width:100%}
-.reviews__dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
-.reviews__dots button{
-  width:9px;height:9px;padding:0;border:0;border-radius:50%;
-  background:#4a525c;cursor:pointer;transition:background .2s,width .2s
-}
-.reviews__dots button[aria-current="true"]{background:var(--crimson);width:22px;border-radius:5px}
-.review-card{
-  display:flex;flex-direction:column;
-  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden
-}
-.review-card__head{display:flex;align-items:flex-start;gap:11px;padding:16px 16px 0}
-.review-card__avatar{width:40px;height:40px;border-radius:50%;flex:0 0 40px;background:var(--bg-alt)}
-/* No photo: the first letter on a solid colour, in Roboto
-   Medium. The
-   colour classes come after .review-card__avatar so they win its background. */
-.review-card__avatar--letter{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;font-size:1.15rem;line-height:1;text-transform:uppercase;-webkit-user-select:none;user-select:none}
-.avatar-c0{background:#DB4437}.avatar-c1{background:#E91E63}.avatar-c2{background:#9C27B0}
-.avatar-c3{background:#673AB7}.avatar-c4{background:#3F51B5}.avatar-c5{background:#4285F4}
-.avatar-c6{background:#0097A7}.avatar-c7{background:#0F9D58}.avatar-c8{background:#EF6C00}
-.avatar-c9{background:#607D8B}
-.review-card__who{flex:1;min-width:0}
-.review-card__name{font-weight:500;font-size:.95rem;color:#202124;margin:0 0 1px}
-.review-card__meta{font-size:.78rem;color:#70757a;margin:0;line-height:1.4}
-.review-card__rating{display:flex;align-items:center;gap:8px;margin:10px 16px 0}
-.review-card__rating .stars{font-size:.8rem;letter-spacing:.5px}
-.review-card__date{font-size:.78rem;color:#70757a}
-
-/* heart + share footer */
-.review-card__actions{
-  display:flex;align-items:center;gap:6px;
-  margin-top:auto;padding:10px 10px 10px 12px
-}
-.review-card__heart,.review-card__share{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;padding:0;border:0;border-radius:50%;
-  background:transparent;cursor:pointer;transition:background .18s
-}
-.review-card__heart svg,.review-card__share svg{width:19px;height:19px}
-.review-card__share svg{fill:#5f6368}
-.review-card__heart svg{fill:none;stroke:#5f6368;stroke-width:1.7}
-.review-card__heart:hover,.review-card__share:hover{background:#f1f3f4}
-.review-card__heart:hover svg{stroke:var(--crimson)}
-/* once liked it stays liked — solid red, no un-liking */
-.review-card__heart[aria-pressed="true"]{cursor:default}
-.review-card__heart[aria-pressed="true"] svg{fill:#E01B24;stroke:#E01B24}
-.review-card__heart[aria-pressed="true"]:hover{background:transparent}
-/* clamp so a long review cannot make the row jump on every rotation */
-.review-card__body{
-  padding:12px 16px 4px;font-size:.88rem;color:#3c4043;margin:0;
-  display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;
-  overflow:hidden;min-height:7.4em
-}
-
-/* ========== Share dialog ========== */
-.share[hidden]{display:none}
-.share{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;padding:20px}
-.share__backdrop{position:absolute;inset:0;background:rgba(20,24,29,.55)}
-.share__panel{
-  position:relative;width:100%;max-width:330px;background:#fff;
-  border-radius:10px;box-shadow:0 18px 48px rgba(20,24,29,.32);
-  padding:20px 0 18px
-}
-.share__head{display:flex;align-items:center;justify-content:space-between;padding:0 20px 14px}
-.share__title{font-size:1.3rem;font-weight:700;margin:0;color:#202124}
-.share__close{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;padding:0;border:0;border-radius:50%;
-  background:transparent;cursor:pointer
-}
-.share__close svg{width:20px;height:20px;fill:#5f6368}
-.share__close:hover{background:#f1f3f4}
-.share__list{padding:0 8px}
-.share__item{
-  display:flex;align-items:center;gap:16px;
-  padding:10px 12px;border-radius:6px;color:#202124;font-size:.95rem
-}
-.share__item:hover{background:#f1f3f4;text-decoration:none}
-.share__ico{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:30px;height:30px;border-radius:3px;flex:0 0 30px
-}
-.share__ico svg{width:19px;height:19px;fill:#fff}
-.share__ico--fb{background:#1877F2}
-.share__ico--wa{background:#25D366}
-.share__ico--x{background:#000}
-.share__ico--mail{background:transparent}
-.share__ico--mail svg{fill:#5f6368;width:23px;height:23px}
-.share__hint{margin:12px 20px 6px;font-size:.82rem;color:#70757a}
-.share__link{
-  display:block;width:calc(100% - 40px);margin:0 20px;padding:9px 11px;
-  border:1px solid #dadce0;border-radius:5px;background:#fff;
-  font:400 .86rem/1.3 var(--font);color:#1a73e8;text-align:left;
-  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
-.share__link:hover{background:#f8f9fa}
-.share__status{margin:8px 20px 0;font-size:.78rem;color:#188038;min-height:1.1em}
 
 /* ========== Free quote dialog ========== */
 .qd[hidden]{display:none}
@@ -705,12 +591,11 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
   .nav-toggle{display:block}
   .badge-open{display:none}
   /* the header row was the only thing wider than a phone viewport:
-     brand + toggle + call button came to ~500px. Shrink the brand, drop
-     the rating line, and compact the call button so it fits. */
+     brand + toggle + call button came to ~500px. Shrink the brand and
+     compact the call button so it fits. */
   .header-inner{min-height:76px;gap:10px;padding:10px 16px}
   .brand{flex:0 1 auto;min-width:0}
   .brand__logo{width:132px}
-  .brand__rating{display:none}
   .header-cta{gap:8px;flex:0 1 auto;min-width:0}
   .header-cta .btn--call{padding:10px 16px;font-size:.86rem;gap:7px;white-space:nowrap}
   .nav-toggle{padding:7px 9px}
@@ -731,7 +616,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
   .hero-checks{grid-template-columns:1fr;gap:0;max-width:340px}
   .hero__actions .btn{width:100%}
   .services .grid,.values .grid{grid-template-columns:1fr}
-  .reviews__row{grid-template-columns:1fr;gap:18px}
   .form-row{grid-template-columns:1fr;gap:0}
   .footer__grid{grid-template-columns:1fr;gap:30px}
   .trust__list{gap:24px}
@@ -836,10 +720,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
     <span class="brand">
       <img class="brand__logo" src="assets/img/og-garage-doors-logo.svg" width="196" height="52"
            alt="OG Garage Doors logo — garage door repair and service">
-      <span class="brand__rating">
-        <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <span>5.0 from 127 reviews</span>
-      </span>
     </span>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
@@ -850,7 +730,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#reviews">Reviews</a></li>
         <li><a href="#gallery">Our Work</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -916,18 +795,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
         <li><img src="assets/img/reviews-homeadvisor-top-rated.png" width="114" height="132" loading="lazy" alt="HomeAdvisor Top Rated garage door contractor badge"></li>
         <li><img src="assets/img/reviews-yelp-5-star.png" width="346" height="132" loading="lazy" alt="OG Garage Doors reviewed on Yelp for garage door repair"></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ==================== CUSTOMER REVIEWS ====================
-       Cards are rendered from the REVIEWS array at the bottom of this
-       file and rotate three at a time. Edit that array, not this markup.
-       ========================================================= -->
-  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
-    <div class="wrap">
-      <h2 class="sr-only" id="reviews-title">What Englewood, FL customers say</h2>
-      <div class="reviews__row" id="reviews-row"></div>
-      <div class="reviews__dots" id="reviews-dots" role="group" aria-label="Review pages"></div>
     </div>
   </section>
 
@@ -1553,43 +1420,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
   </div>
 </footer>
 
-<!-- ==================== SHARE DIALOG ==================== -->
-<div class="share" id="share" hidden>
-  <div class="share__backdrop" data-share-close></div>
-  <div class="share__panel" role="dialog" aria-modal="true" aria-labelledby="share-title">
-    <div class="share__head">
-      <h2 class="share__title" id="share-title">Share</h2>
-      <button class="share__close" type="button" data-share-close aria-label="Close share dialog">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
-      </button>
-    </div>
-
-    <ul class="share__list">
-      <li><a class="share__item" id="share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Foggaragedoors.com%2F" target="_blank" rel="noopener nofollow">
-        <span class="share__ico share__ico--fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.29-.04-1.28-.13-2.43-.13-2.4 0-4.05 1.47-4.05 4.16V9.9H7.5V13h2.72v8z"/></svg></span>
-        Facebook</a></li>
-      <li><a class="share__item" id="share-whatsapp" href="https://wa.me/?text=https%3A%2F%2Foggaragedoors.com%2F" target="_blank" rel="noopener nofollow">
-        <span class="share__ico share__ico--wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.8 20.5l4.4-1.1A8.4 8.4 0 1 0 12 3.5zm4.3 11.8c-.18.5-1.05 1-1.46 1.03-.4.03-.86.05-1.4-.09-.85-.26-2.2-.86-3.4-2.2-.93-1.03-1.53-2.2-1.7-2.7-.17-.5-.09-1 .09-1.35.18-.35.42-.6.68-.77.17-.1.34-.1.5-.1h.34c.17 0 .26.09.35.35l.5 1.26c.1.17 0 .35-.9.43l-.34.43c-.09.1-.17.26-.09.43.26.5.68 1.1 1.19 1.53.43.34.94.6 1.28.77.17.09.34 0 .43-.09l.43-.5c.09-.17.26-.17.43-.09l1.28.6c.17.09.26.17.26.35 0 .17 0 .43-.9.6z"/></svg></span>
-        WhatsApp</a></li>
-      <li><a class="share__item" id="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Foggaragedoors.com%2F" target="_blank" rel="noopener nofollow">
-        <span class="share__ico share__ico--x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3 4h2.7l-5.9 6.8L21 20h-5.4l-4.2-5.5L6.6 20H3.9l6.3-7.2L3 4h5.5l3.8 5 4-5zm-.95 14.4h1.5L8.2 5.5H6.6z"/></svg></span>
-        X</a></li>
-      <!-- href stays "#": Cloudflare's Email Address Obfuscation rewrites any
-           mailto: in the served HTML to /cdn-cgi/l/email-protection#..., which
-           crawls as a 404. openShare() fills this in client-side instead. -->
-      <li><a class="share__item" id="share-email" href="#">
-        <span class="share__ico share__ico--mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.3L20 7.2V6.6l-8 5-8-5v.6z"/></svg></span>
-        Email</a></li>
-    </ul>
-
-    <p class="share__hint" id="share-hint">Click to copy link</p>
-    <button class="share__link" type="button" id="share-copy" aria-describedby="share-hint">
-      <span id="share-url"></span>
-    </button>
-    <p class="share__status" id="share-status" role="status" aria-live="polite"></p>
-  </div>
-</div>
-
 <!-- ==================== STICKY MOBILE CTA BAR ==================== -->
 <nav class="mobile-bar" aria-label="Quick contact">
   <a class="mobile-bar__call" href="tel:+19419496507" data-cta="mobile-call">
@@ -1691,8 +1521,6 @@ var SITE = {
   site_url       : "https://oggaragedoors.com/",
   site_host      : "oggaragedoors.com",
   page_url       : "https://oggaragedoors.com/garage-door-repair-englewood-fl",
-  rating         : "5.0",
-  review_count   : "127",
   ga_id          : "G-57CDJPDSFF",
   ads_id         : "AW-18453880924",
   ads_call_conv  : "AW-18453880924/pCMaCJqc6bIdENzAv99E",
@@ -1700,47 +1528,6 @@ var SITE = {
   bbb_url        : "https://www.bbb.org/us/fl/venice/profile/garage-door-repair/og-garage-doors-service-0653-90466720",
   yellowpages_url: "https://www.yellowpages.com/venice-fl/mip/og-garage-doors-service-583201459"
 };
-
-/* =========================================================================
-   1b. REVIEWS
-   Ten entries, shown three at a time, rotating on REVIEW_ROTATE_MS.
-   Replace every text/name/date below with real customer reviews —
-   the aggregateRating in the JSON-LD above must match real, verifiable
-   reviews. `avatar` is a file in assets/img/.
-   ========================================================================= */
-var REVIEW_ROTATE_MS = 2000;
-
-/* date is placeholder metadata — replace it with the real review date
-   before launch. guide / reviews / photos are no longer shown. */
-var REVIEWS = [
-  { name:"Michael Reynolds", avatar:"review-avatar-michael.jpg",
-    guide:true,  reviews:14, photos:8,  date:"2 weeks ago",
-    text:"Extremely fast service! My garage door spring snapped unexpectedly on a Sunday morning, and they arrived within 45 minutes to fix it. Very professional—they're a bit pricey, but absolutely worth every penny. Great communication throughout!" },
-  { name:"David Kensington", avatar:"review-avatar-david.jpg",
-    guide:false, reviews:7,  photos:2,  date:"2 months ago",
-    text:"Top-notch repair work. Another company told me I needed an entirely new opener system, but these guys came out, diagnosed a minor sensor issue, and fixed it for a fraction of the cost." },
-  { name:"Jessica Mercer", avatar:"",
-    guide:true,  reviews:22, photos:31, date:"2 months ago",
-    text:"Fantastic customer service from start to finish. The technician explained every step of the maintenance process and tuned up our heavy wooden doors perfectly." },
-  { name:"Robert Patterson", avatar:"review-avatar-robert.jpg",
-    guide:false, reviews:5,  photos:0,  date:"3 months ago",
-    text:"Had an emergency late at night when the door got stuck halfway down. They responded immediately, secured the door, and finished the full repair the next morning. Real professional work, and they charged accordingly for the quick response. True 24/7 reliability!" },
-  { name:"Amanda Bradley", avatar:"",
-    guide:false, reviews:2,  photos:0,  date:"3 months ago",
-    text:"Super friendly staff and very fair pricing. They replaced our worn-out cables and rollers in under an hour. The door feels brand new again." },
-  { name:"Daniel Sullivan", avatar:"",
-    guide:true,  reviews:41, photos:12, date:"4 months ago",
-    text:"Great experience replacing our old keypad and adding smartphone controls to our garage setup. The technician walked me through the app setup step-by-step." },
-  { name:"Emily Vance", avatar:"",
-    guide:false, reviews:6,  photos:1,  date:"5 months ago",
-    text:"Prompt, polite, and very knowledgeable. They gave me a straightforward quote over the phone with no hidden fees or surprise charges afterwards." },
-  { name:"James Harrington", avatar:"review-avatar-james.jpg",
-    guide:false, reviews:9,  photos:4,  date:"6 months ago",
-    text:"Professional craftsmanship on our custom garage door build. It completely elevated our home's curb appeal. Couldn't be happier with the result!" },
-  { name:"Lisa Westbrook", avatar:"review-avatar-lisa.jpg",
-    guide:false, reviews:4,  photos:0,  date:"7 months ago",
-    text:"Outstanding local service! Called them for routine maintenance and panel alignment. They arrived right on time and provided exceptional work." }
-];
 
 (function fillPlaceholders(){
   var re = /\{\{(\w+)\}\}/g;
@@ -1780,286 +1567,6 @@ var REVIEWS = [
   });
   var ld = document.querySelector('script[type="application/ld+json"]');
   if (ld && ld.textContent.indexOf("{{") > -1) ld.textContent = sub(ld.textContent);
-})();
-
-/* =========================================================================
-   1c. REVIEW CAROUSEL — three cards per page, sliding sideways
-   Every page is rendered up front and the track is translated, so nothing
-   re-renders mid-move. A clone of page 1 sits at the end: when the slide
-   lands on it, the track jumps back to the real page 1 with the transition
-   switched off, which keeps the motion travelling one way forever.
-   ========================================================================= */
-(function(){
-  var row  = document.getElementById("reviews-row");
-  var dots = document.getElementById("reviews-dots");
-  if (!row || !dots || !REVIEWS.length) return;
-
-  var PER_VIEW = 3;
-  var pages = Math.ceil(REVIEWS.length / PER_VIEW);
-  var index = 0;                 /* 0..pages, where `pages` is the clone */
-  var timer = null, snapTimer = null;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* keep the slide shorter than the dwell, whatever REVIEW_ROTATE_MS is set to */
-  var SLIDE_MS = Math.max(200, Math.min(600, REVIEW_ROTATE_MS - 200));
-
-  function esc(s){
-    return String(s).replace(/[&<>"]/g, function(c){
-      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c];
-    });
-  }
-
-  var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.7-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.7 12c-2.1 4.3-9.7 9-9.7 9z"/></svg>';
-  var SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.1c.5.5 1.2.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.9a3 3 0 1 0 0 4.2l7.1 4.2c-.1.2-.1.4-.1.6a2.9 2.9 0 1 0 2.9-2.8z"/></svg>';
-
-  function metaLine(r){
-    var bits = [];
-    return bits.join(" &middot; ");
-  }
-
-  /* The colour comes from the letter itself, so the same initial always gets
-     the same one and neighbouring letters never land on the same colour - a
-     name-sum hash put three of these four on the same green. */
-  function letterColor(name){
-    return name.toUpperCase().charCodeAt(0) % 10;
-  }
-
-  function avatarHTML(r){
-    if (r.avatar) {
-      return '<img class="review-card__avatar" src="assets/img/' + esc(r.avatar) + '" ' +
-             'width="40" height="40" loading="lazy" ' +
-             'alt="Photo of ' + esc(r.name) + ', garage door repair customer">';
-    }
-    /* no photo: the first letter. Decorative - the
-       name is right beside it - so it stays out of the accessibility tree. */
-    return '<span class="review-card__avatar review-card__avatar--letter avatar-c' + letterColor(r.name) + '" ' +
-           'aria-hidden="true">' + esc(r.name.charAt(0)) + '</span>';
-  }
-
-  function cardHTML(r, ri){
-    var meta = metaLine(r);
-    return '<article class="review-card" data-review="' + ri + '">' +
-        '<div class="review-card__head">' +
-          avatarHTML(r) +
-          '<div class="review-card__who">' +
-            '<p class="review-card__name">' + esc(r.name) + '</p>' +
-            (meta ? '<p class="review-card__meta">' + meta + '</p>' : "") +
-          '</div>' +
-        '</div>' +
-        '<p class="review-card__rating">' +
-          '<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' +
-          '<span class="sr-only">5 out of 5 stars</span>' +
-          (r.date ? '<span class="review-card__date">' + esc(r.date) + '</span>' : "") +
-        '</p>' +
-        '<p class="review-card__body">' + esc(r.text) + '</p>' +
-        '<div class="review-card__actions">' +
-          '<button type="button" class="review-card__heart" data-heart="' + ri + '" ' +
-                  'aria-pressed="false" aria-label="Like the review by ' + esc(r.name) + '">' +
-            HEART_SVG +
-          '</button>' +
-          '<button type="button" class="review-card__share" data-share ' +
-                  'aria-label="Share this page">' + SHARE_SVG + '</button>' +
-        '</div>' +
-      '</article>';
-  }
-
-  /* One segment per column. Column c cycles through the reviews that land
-     in that position on each page: c, c+3, c+6 ... wrapping at the end.
-     A clone of the first slide is appended so the loop keeps one direction. */
-  var rowHTML = "";
-  for (var c = 0; c < PER_VIEW; c++) {
-    var slides = "";
-    for (var p = 0; p < pages; p++) {
-      var ri = (p * PER_VIEW + c) % REVIEWS.length;
-      slides += '<div class="reviews__slide">' + cardHTML(REVIEWS[ri], ri) + '</div>';
-    }
-    var ci = c % REVIEWS.length;
-    slides += '<div class="reviews__slide" aria-hidden="true">' + cardHTML(REVIEWS[ci], ci) + '</div>';
-    rowHTML += '<div class="reviews__seg"><div class="reviews__segtrack">' + slides + '</div></div>';
-  }
-  row.innerHTML = rowHTML;
-
-  var tracks = row.querySelectorAll(".reviews__segtrack");
-  Array.prototype.forEach.call(tracks, function(t){
-    t.style.transitionDuration = SLIDE_MS + "ms";
-  });
-
-  function setTracks(cls, add){
-    Array.prototype.forEach.call(tracks, function(t){
-      if (add) { t.classList.add(cls); } else { t.classList.remove(cls); }
-    });
-  }
-
-  function paint(){
-    var x = "translateX(" + (-index * 100) + "%)";
-    Array.prototype.forEach.call(tracks, function(t){ t.style.transform = x; });
-    var active = index % pages;
-    Array.prototype.forEach.call(dots.children, function(b, n){
-      if (n === active) { b.setAttribute("aria-current", "true"); }
-      else { b.removeAttribute("aria-current"); }
-    });
-  }
-
-  function slideTo(n){
-    index = n;
-    if (reduce) { index = index % pages; setTracks("no-anim", true); paint(); return; }
-    setTracks("no-anim", false);
-    paint();
-
-    /* landed on the clone: snap back to the real first page with the
-       transition off, on a timer rather than transitionend — that event
-       can be missed (hidden tab, interrupted transition) and would jam
-       the carousel permanently. */
-    if (snapTimer) { window.clearTimeout(snapTimer); snapTimer = null; }
-    if (index === pages) {
-      snapTimer = window.setTimeout(function(){
-        setTracks("no-anim", true);
-        index = 0;
-        paint();
-        void row.offsetWidth;        /* force reflow so the next slide animates */
-        setTracks("no-anim", false);
-        snapTimer = null;
-      }, SLIDE_MS + 40);
-    }
-  }
-
-  function start(){
-    if (reduce || timer) return;
-    /* focus moving into the dialog fires focusout on the section — don't let
-       that restart the carousel behind an open share window */
-    if (shareEl && !shareEl.hidden) return;
-    timer = window.setInterval(function(){ slideTo(index + 1); }, REVIEW_ROTATE_MS);
-  }
-  function stop(){ if (timer) { window.clearInterval(timer); timer = null; } }
-
-  for (var d = 0; d < pages; d++) {
-    var b = document.createElement("button");
-    b.type = "button";
-    var nums = [];
-    for (var k = 0; k < PER_VIEW; k++) nums.push(((d * PER_VIEW + k) % REVIEWS.length) + 1);
-    b.setAttribute("aria-label", "Show reviews " + nums.join(", "));
-    b.dataset.page = String(d);
-    dots.appendChild(b);
-  }
-  dots.addEventListener("click", function(e){
-    var b = e.target.closest("button");
-    if (!b) return;
-    /* jump there now, then restart the clock so the rotation always
-       resumes — stopping without restarting froze it permanently */
-    stop();
-    slideTo(Number(b.dataset.page));
-    start();
-  });
-
-  /* ---- hearts: one-way, and applied to every copy of that review ---- */
-  var LIKE_KEY = "og-review-likes";
-  var liked = {};
-  try {
-    var saved = window.localStorage.getItem(LIKE_KEY);
-    if (saved) liked = JSON.parse(saved) || {};
-  } catch (e) { liked = {}; }
-
-  function applyLikes(){
-    Array.prototype.forEach.call(row.querySelectorAll("[data-heart]"), function(btn){
-      if (liked[btn.dataset.heart]) {
-        btn.setAttribute("aria-pressed", "true");
-        btn.setAttribute("aria-label", "You liked this review");
-      }
-    });
-  }
-
-  row.addEventListener("click", function(e){
-    var heart = e.target.closest("[data-heart]");
-    if (heart) {
-      var id = heart.dataset.heart;
-      if (liked[id]) return;               /* already liked — cannot be undone */
-      liked[id] = 1;
-      try { window.localStorage.setItem(LIKE_KEY, JSON.stringify(liked)); } catch (e2) {}
-      applyLikes();
-      return;
-    }
-    if (e.target.closest("[data-share]")) openShare(e.target.closest("[data-share]"));
-  });
-
-  applyLikes();
-
-  /* ---- share dialog ---- */
-  var shareEl = document.getElementById("share");
-  var shareOpener = null;
-
-  function shareUrl(){
-    var u = SITE.site_url || window.location.href;
-    /* always the home page, never a deep link */
-    return u.replace(/#.*$/, "");
-  }
-
-  function openShare(opener){
-    if (!shareEl) return;
-    shareOpener = opener || null;
-    var url = shareUrl();
-    var enc = encodeURIComponent(url);
-    var subject = encodeURIComponent(SITE.business_name + " — " + SITE.service_name + " in " + SITE.location);
-
-    document.getElementById("share-facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + enc;
-    document.getElementById("share-whatsapp").href = "https://wa.me/?text=" + enc;
-    document.getElementById("share-x").href        = "https://x.com/intent/tweet?url=" + enc;
-    document.getElementById("share-email").href    = "mailto:?subject=" + subject + "&body=" + enc;
-    document.getElementById("share-url").textContent = url;
-    document.getElementById("share-status").textContent = "";
-
-    shareEl.hidden = false;
-    stop();                                 /* hold the carousel while it is open */
-    document.getElementById("share-copy").focus();
-    document.addEventListener("keydown", onShareKey);
-  }
-
-  function closeShare(){
-    if (!shareEl || shareEl.hidden) return;
-    shareEl.hidden = true;
-    document.removeEventListener("keydown", onShareKey);
-    if (shareOpener) { shareOpener.focus(); shareOpener = null; }
-    start();
-  }
-
-  function onShareKey(e){ if (e.key === "Escape") closeShare(); }
-
-  if (shareEl) {
-    shareEl.addEventListener("click", function(e){
-      if (e.target.closest("[data-share-close]")) { closeShare(); return; }
-      var item = e.target.closest(".share__item");
-      if (item && item.id !== "share-email") { closeShare(); }
-    });
-
-    document.getElementById("share-copy").addEventListener("click", function(){
-      var url = shareUrl();
-      var status = document.getElementById("share-status");
-      var done = function(){ status.textContent = "Link copied"; };
-      var fail = function(){ status.textContent = "Press Ctrl+C to copy"; };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, fail);
-      } else {
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = url; ta.setAttribute("readonly", "");
-          ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select();
-          document.execCommand("copy") ? done() : fail();
-          document.body.removeChild(ta);
-        } catch (e3) { fail(); }
-      }
-    });
-  }
-
-  /* No pause on hover or focus: resting the pointer over the section used to
-     halt it until the pointer left, which read as "it stops after one round".
-     The only pauses left are a hidden tab and an open share dialog, and both
-     resume on their own. */
-  document.addEventListener("visibilitychange", function(){
-    if (document.hidden) { stop(); } else { start(); }
-  });
-
-  paint();
-  start();
 })();
 
 /* =========================================================================

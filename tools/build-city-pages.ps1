@@ -1273,17 +1273,12 @@ $chips
 "@
   $page = $page.Replace($heroOld, $hero)
 
-  # the review cards stay, their hidden heading goes: "What <city> customers
-  # say" would be the same H2 on all four pages of a city
-  $page = $page.Replace('<section class="reviews" id="reviews" aria-labelledby="reviews-title">', '<section class="reviews" id="reviews" aria-label="Customer reviews">')
-  $page = [regex]::Replace($page, '\s*<h2 class="sr-only" id="reviews-title">.*?</h2>', '')
 
   # nav: the template's anchors point at sections this page does not have
   $nav = @"
 <ul>
         <li><a href="#overview">$($svc.NavLabel)</a></li>
         <li><a href="$cityHref#services">All Services</a></li>
-        <li><a href="#reviews">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
