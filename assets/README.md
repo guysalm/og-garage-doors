@@ -33,7 +33,6 @@ the hero at q0.62 since it sits under a 65% dark overlay). No image exceeds
 | `ba-off-track-before/-after.webp` | `2 beore.webp` / `2 After.webp` | Door off its tracks, then reset |
 | `ba-commercial-rollup-before/-after.webp` | `commercial door before/after.webp` | Old commercial roll-up out, new one in |
 | `brand-*.png` (6 files) | `assets/Logos/` | Amarr, C.H.I., Clopay, LiftMaster, Genie, Chamberlain |
-| `reviews-google-5-star.png` | `cbd59134…png` | Google 5.0 with five stars |
 | `reviews-facebook-5-star.png` | `fts-reviews-1.png` | Facebook 5-star tile |
 | `reviews-yelp-5-star.png` | `yelp_logos.zip` (Light bg / RGB) | Yelp wordmark + burst |
 | `reviews-thumbtack-5-star.png` | `thumbtack-vector-logo.zip` | Thumbtack wordmark + shield |
@@ -49,7 +48,6 @@ extension in `index.html` from `.svg` to `.webp` (or `.webp`).
 |---|---|---|
 | `review-avatar-1…3.svg` | Reviewer avatars | 1:1 — 64×64 |
 | `og-garage-doors-logo.svg` | Header + footer logo | keep as SVG |
-| `icon-google-g.svg` | Google mark on review cards | keep as SVG |
 | `badge-*.svg` (4 files) | Guarantee & discount badges | 1:1 — 200×200 |
 
 **All 12 service cards now use real photography.**

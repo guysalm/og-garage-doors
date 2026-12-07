@@ -78,14 +78,10 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- loaded non-blocking: media="print" until the script at the end flips it.
-     No inline onload handler, so script-src can stay hash-based with no
-     'unsafe-inline'. Without JS the noscript copy still applies the font. -->
-<link id="webfont" rel="stylesheet" media="print"
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"></noscript>
+<!-- Roboto is self-hosted in assets/fonts (latin subset, 400/500/700/900).
+     The two weights above the fold are preloaded. -->
+<link rel="preload" href="/assets/fonts/roboto-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/roboto-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -119,6 +115,10 @@
 </script>
 
 <style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-latin-400.woff2) format("woff2")}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/roboto-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/roboto-latin-700.woff2) format("woff2")}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/roboto-latin-900.woff2) format("woff2")}
 /* ========== Design tokens — Graphite + Crimson ========== */
 :root{
   --ink:#14181D;          /* graphite */
@@ -2247,17 +2247,6 @@ var REVIEWS = [
       if (submitBtn) submitBtn.disabled = false;
     });
   });
-})();
-
-/* =========================================================================
-   5. WEB FONT
-   The stylesheet is fetched with media="print" so it never blocks render;
-   flipping it here applies it. Done in script rather than an inline onload
-   attribute so the CSP needs no 'unsafe-inline' for scripts.
-   ========================================================================= */
-(function(){
-  var wf = document.getElementById("webfont");
-  if (wf) wf.media = "all";
 })();
 
 /* =========================================================================

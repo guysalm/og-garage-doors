@@ -1480,8 +1480,8 @@ $csp = @(
   "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://www.googleadservices.com https://*.doubleclick.net"   # data: covers the CSS check-mark mask
   "script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.googleadservices.com https://*.doubleclick.net $($inlineHashes.script -join ' ')"
   "frame-src 'self' https://*.doubleclick.net https://www.googleadservices.com"
-  "style-src 'self' $($inlineHashes.style -join ' ') https://fonts.googleapis.com"
-  "font-src 'self' https://fonts.gstatic.com"
+  "style-src 'self' $($inlineHashes.style -join ' ')"
+  "font-src 'self'"
   "upgrade-insecure-requests"
 ) -join '; '
 
