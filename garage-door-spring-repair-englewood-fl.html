@@ -261,22 +261,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
 .hero__lead{font-size:1.06rem;margin-bottom:26px}
 .hero__actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
-/* ========== Trust strip ========== */
-.trust{background:#fff;padding:26px 0}
-.trust__list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:52px}
-/* display-only badges: hover lifts and reveals a crimson rule, no link */
-.trust__list li{
-  display:flex;align-items:center;justify-content:center;height:66px;
-  position:relative;transition:transform .22s ease;
-}
-.trust__list li::after{
-  content:"";position:absolute;left:50%;right:50%;bottom:-11px;height:2px;
-  background:var(--crimson);transition:left .24s ease,right .24s ease;
-}
-.trust__list li:hover{transform:translateY(-4px)}
-.trust__list li:hover::after{left:6%;right:6%}
-.trust__list img{max-height:100%;width:auto;max-width:200px;object-fit:contain}
-
 /* ========== Free quote dialog ========== */
 .qd[hidden]{display:none}
 .qd{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -616,8 +600,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
   .services .grid,.values .grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr;gap:0}
   .footer__grid{grid-template-columns:1fr;gap:30px}
-  .trust__list{gap:24px}
-  .trust__list li{height:46px}
   .badges__list{gap:20px}
   .badges__list img{width:104px;height:104px}
   .brands__list{gap:28px}
@@ -862,18 +844,6 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
     </div>
   </section>
 
-
-  <!-- ==================== REVIEW PLATFORMS ==================== -->
-  <section class="trust" aria-label="Review platforms where OG Garage Doors is rated 5 stars">
-    <div class="wrap">
-      <ul class="trust__list">
-        <li><img src="assets/img/reviews-facebook-5-star.png" width="198" height="132" loading="lazy" alt="OG Garage Doors rated 5 stars for garage door repair on Facebook"></li>
-        <li><img src="assets/img/reviews-thumbtack-5-star.png" width="581" height="132" loading="lazy" alt="OG Garage Doors on Thumbtack for garage door repair"></li>
-        <li><img src="assets/img/reviews-homeadvisor-top-rated.png" width="114" height="132" loading="lazy" alt="HomeAdvisor Top Rated garage door contractor badge"></li>
-        <li><img src="assets/img/reviews-yelp-5-star.png" width="346" height="132" loading="lazy" alt="OG Garage Doors reviewed on Yelp for garage door repair"></li>
-      </ul>
-    </div>
-  </section>
 
   <!-- ==================== FAQ ==================== -->
   <section class="section section--alt" id="faq" aria-labelledby="faq-title">

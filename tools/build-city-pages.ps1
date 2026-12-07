@@ -1150,7 +1150,9 @@ foreach ($c in $cities) {
 #     grid, value props, About, Expertise, gallery, brands) is cut, because
 #     keeping it would hand every service page the city page's prose
 $svcBuilt = @()
-$revStart = '  <!-- ==================== REVIEW PLATFORMS ==================== -->'
+# The article goes where the review strip used to be: right after the hero,
+# which is now the start of the cut range.
+$revStart = '  <!-- ==================== GUARANTEE BADGES ==================== -->'
 $cutStart = '  <!-- ==================== GUARANTEE BADGES ==================== -->'
 $cutEnd   = '  <!-- ==================== FAQ ==================== -->'
 foreach ($mk in @($revStart, $cutStart, $cutEnd)) {

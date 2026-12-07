@@ -33,10 +33,6 @@ the hero at q0.62 since it sits under a 65% dark overlay). No image exceeds
 | `ba-off-track-before/-after.webp` | `2 beore.webp` / `2 After.webp` | Door off its tracks, then reset |
 | `ba-commercial-rollup-before/-after.webp` | `commercial door before/after.webp` | Old commercial roll-up out, new one in |
 | `brand-*.png` (6 files) | `assets/Logos/` | Amarr, C.H.I., Clopay, LiftMaster, Genie, Chamberlain |
-| `reviews-facebook-5-star.png` | `fts-reviews-1.png` | Facebook 5-star tile |
-| `reviews-yelp-5-star.png` | `yelp_logos.zip` (Light bg / RGB) | Yelp wordmark + burst |
-| `reviews-thumbtack-5-star.png` | `thumbtack-vector-logo.zip` | Thumbtack wordmark + shield |
-| `reviews-homeadvisor-top-rated.png` | `homeadvisor-top_rated (1).svg` | HomeAdvisor Top Rated shield badge |
 | `payments-credit-cards.png` | `credit-cards-color-logo-pack.zip` | Visa, MasterCard, Amex, Discover |
 
 ## Still placeholders
