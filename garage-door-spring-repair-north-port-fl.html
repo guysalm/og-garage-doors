@@ -306,8 +306,8 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
 }
 .review-card__head{display:flex;align-items:flex-start;gap:11px;padding:16px 16px 0}
 .review-card__avatar{width:40px;height:40px;border-radius:50%;flex:0 0 40px;background:var(--bg-alt)}
-/* No photo: the first letter on one of Google's own avatar colours, in Roboto
-   Medium - the same treatment Google gives an account with no picture. The
+/* No photo: the first letter on a solid colour, in Roboto
+   Medium. The
    colour classes come after .review-card__avatar so they win its background. */
 .review-card__avatar--letter{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;font-size:1.15rem;line-height:1;text-transform:uppercase;-webkit-user-select:none;user-select:none}
 .avatar-c0{background:#DB4437}.avatar-c1{background:#E91E63}.avatar-c2{background:#9C27B0}
@@ -317,13 +317,11 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
 .review-card__who{flex:1;min-width:0}
 .review-card__name{font-weight:500;font-size:.95rem;color:#202124;margin:0 0 1px}
 .review-card__meta{font-size:.78rem;color:#70757a;margin:0;line-height:1.4}
-.review-card__guide{color:#70757a}
-.review-card__g{width:18px;height:18px;flex:0 0 18px;margin-top:2px}
 .review-card__rating{display:flex;align-items:center;gap:8px;margin:10px 16px 0}
 .review-card__rating .stars{font-size:.8rem;letter-spacing:.5px}
 .review-card__date{font-size:.78rem;color:#70757a}
 
-/* heart + share footer, as on a Google review */
+/* heart + share footer */
 .review-card__actions{
   display:flex;align-items:center;gap:6px;
   margin-top:auto;padding:10px 10px 10px 12px
@@ -838,7 +836,7 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
            alt="OG Garage Doors logo — garage door repair and service">
       <span class="brand__rating">
         <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <span>5.0 from 127 Google reviews</span>
+        <span>5.0 from 127 reviews</span>
       </span>
     </span>
 
@@ -992,12 +990,11 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
         <li><img src="assets/img/reviews-thumbtack-5-star.png" width="581" height="132" loading="lazy" alt="OG Garage Doors on Thumbtack for garage door repair"></li>
         <li><img src="assets/img/reviews-homeadvisor-top-rated.png" width="114" height="132" loading="lazy" alt="HomeAdvisor Top Rated garage door contractor badge"></li>
         <li><img src="assets/img/reviews-yelp-5-star.png" width="346" height="132" loading="lazy" alt="OG Garage Doors reviewed on Yelp for garage door repair"></li>
-        <li><img src="assets/img/reviews-google-5-star.png" width="265" height="132" loading="lazy" alt="Google customer reviews — 5.0 stars for OG Garage Doors"></li>
       </ul>
     </div>
   </section>
 
-  <!-- ==================== GOOGLE REVIEWS ====================
+  <!-- ==================== CUSTOMER REVIEWS ====================
        Cards are rendered from the REVIEWS array at the bottom of this
        file and rotate three at a time. Edit that array, not this markup.
        ========================================================= -->
@@ -1159,7 +1156,7 @@ section[id],.service-card[id],#main{scroll-margin-top:112px}
                alt="We accept Visa, MasterCard, American Express and Discover">
         </p>
         <!-- Our own profiles, so these are followed links, not nofollow: they
-             are half of what tells Google the Facebook page, the BBB listing,
+             are half of what tells search engines the Facebook page, the BBB listing,
              the Yellow Pages listing and this site are one business. The other half is the sameAs
              array in the JSON-LD above, which must list the same URLs. -->
         <div class="footer__find">
@@ -1371,15 +1368,14 @@ var SITE = {
 /* =========================================================================
    1b. REVIEWS
    Ten entries, shown three at a time, rotating on REVIEW_ROTATE_MS.
-   Replace every text/name/date below with the real Google reviews —
+   Replace every text/name/date below with real customer reviews —
    the aggregateRating in the JSON-LD above must match real, verifiable
-   reviews. `avatar` is a file in assets/img/, `count` is that reviewer's
-   total review count as shown on Google.
+   reviews. `avatar` is a file in assets/img/.
    ========================================================================= */
 var REVIEW_ROTATE_MS = 2000;
 
-/* guide / reviews / photos / date are placeholder profile metadata — replace
-   with the real figures from each reviewer's Google profile before launch. */
+/* date is placeholder metadata — replace it with the real review date
+   before launch. guide / reviews / photos are no longer shown. */
 var REVIEWS = [
   { name:"Michael Reynolds", avatar:"review-avatar-michael.jpg",
     guide:true,  reviews:14, photos:8,  date:"2 weeks ago",
@@ -1482,9 +1478,6 @@ var REVIEWS = [
 
   function metaLine(r){
     var bits = [];
-    if (r.guide) bits.push('<span class="review-card__guide">Local Guide</span>');
-    if (r.reviews) bits.push(esc(r.reviews) + (r.reviews === 1 ? " review" : " reviews"));
-    if (r.photos)  bits.push(esc(r.photos)  + (r.photos  === 1 ? " photo"  : " photos"));
     return bits.join(" &middot; ");
   }
 
@@ -1501,7 +1494,7 @@ var REVIEWS = [
              'width="40" height="40" loading="lazy" ' +
              'alt="Photo of ' + esc(r.name) + ', garage door repair customer">';
     }
-    /* no photo: the first letter, the way Google does it. Decorative - the
+    /* no photo: the first letter. Decorative - the
        name is right beside it - so it stays out of the accessibility tree. */
     return '<span class="review-card__avatar review-card__avatar--letter avatar-c' + letterColor(r.name) + '" ' +
            'aria-hidden="true">' + esc(r.name.charAt(0)) + '</span>';
@@ -1516,7 +1509,6 @@ var REVIEWS = [
             '<p class="review-card__name">' + esc(r.name) + '</p>' +
             (meta ? '<p class="review-card__meta">' + meta + '</p>' : "") +
           '</div>' +
-          '<img class="review-card__g" src="assets/img/icon-google-g.svg" width="18" height="18" loading="lazy" alt="Google review">' +
         '</div>' +
         '<p class="review-card__rating">' +
           '<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' +
